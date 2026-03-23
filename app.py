@@ -36,10 +36,10 @@ with st.sidebar:
     st.markdown("### 💼 AR Negotiator")
     st.markdown("---")
     
-    st.markdown("**1. Google Gemini API Key**")
-    api_key = st.text_input("Gemini Key", type="password", placeholder="AIza...", label_visibility="collapsed")
+    # Securely load the API key from Streamlit Cloud Secrets
+    api_key = st.secrets["GEMINI_API_KEY"]
     
-    st.markdown("**2. Gmail Sending Setup (Optional)**")
+    st.markdown("**Gmail Sending Setup**")
     sender_email = st.text_input("Sender Gmail Address", placeholder="you@gmail.com")
     app_password = st.text_input("Gmail App Password", type="password", placeholder="16-letter code")
     
